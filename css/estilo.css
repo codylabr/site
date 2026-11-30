@@ -304,20 +304,10 @@ footer{background:var(--noite);color:var(--gelo);padding:4rem 0 2rem;font-size:.
 .impl-preco b{font-size:1.3rem;font-variant-numeric:tabular-nums}
 .impl-preco small{display:block;color:var(--texto-suave);font-size:.9rem}
 
-.video-grade{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center}
-.video-grade .intro{margin-bottom:0}
-.video-moldura{
-  aspect-ratio:16/9;border-radius:16px;display:grid;place-items:center;align-content:center;gap:.9rem;
-  background:linear-gradient(120deg,var(--noite),var(--royal));color:var(--gelo);
-}
-.video-play{width:4.5rem;height:4.5rem;border-radius:50%;background:var(--branco);color:var(--royal);display:grid;place-items:center;padding-left:.25rem}
-.video-moldura figcaption{font-weight:600;font-size:.95rem}
-
 @media (max-width:900px){
-  .planos,.implantacao,.video-grade{grid-template-columns:1fr}
+  .planos,.implantacao{grid-template-columns:1fr}
   .plano-para,.plano-pagamento{min-height:0}
   .plano-destaque{order:-1}
-  .video-grade{gap:2rem}
 }
 @media (max-width:520px){
   .calculadora{padding:1.4rem}
