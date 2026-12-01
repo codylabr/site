@@ -19,7 +19,9 @@
   const inteiro = v => Math.round(v).toLocaleString("pt-BR");
   const reais = v => "R$ " + inteiro(v);
   const centavos = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const grande = v => '<span class="moeda">R$</span>' + inteiro(v);
+  // Valor em destaque: sem centavos quando é redondo (R$ 120), com centavos quando não é (R$ 67,50)
+  const grande = v => '<span class="moeda">R$</span>' + (Math.abs(v - Math.round(v)) < 0.005
+    ? inteiro(v) : v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
   /** Duas caixinhas: cartão (valor cheio parcelado) e Pix (à vista, com a economia). */
   function opcoes(cartao, parcelas, pix) {
@@ -60,7 +62,7 @@
       } else {
         const cartao = mensal * 12 * (1 - ANUAL_CARTAO);
         const pix = mensal * 12 * (1 - ANUAL_PIX);
-        preco.innerHTML = grande(cartao / 12);
+        preco.innerHTML = grande(Math.round(Math.round(cartao) / 12 * 100) / 100);
         pagamento.innerHTML = "Plano de 12 meses:" + opcoes(cartao, PARCELAS_ANUAL, pix);
       }
     });

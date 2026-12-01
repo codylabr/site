@@ -15,7 +15,10 @@ if (botaoMenu && navegacao) {
   };
   // Clicar num link do menu (ex.: "Sobre" na própria página) ou apertar Esc fecha o menu
   navegacao.addEventListener("click", e => { if (e.target.closest("a")) fecharMenu(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { fecharMenu(); } });
+  // Esc fecha o menu e devolve o foco ao botão "Menu", para quem navega pelo teclado não se perder
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navegacao.classList.contains("aberta")) { fecharMenu(); botaoMenu.focus(); }
+  });
 }
 
 // Escala de exemplo (aparece onde existir #grade)
